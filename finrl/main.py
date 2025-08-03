@@ -57,14 +57,13 @@ def main() -> int:
     )
 
     if options.mode == "train":
-        from finrl import train
-
+        from finrl.train import train
         env = StockTradingEnv
-
         # demo for elegantrl
         kwargs = (
             {}
         )  # in current meta, with respect yahoofinance, kwargs is {}. For other data sources, such as joinquant, kwargs is not empty
+
         train(
             start_date=TRAIN_START_DATE,
             end_date=TRAIN_END_DATE,
@@ -80,6 +79,7 @@ def main() -> int:
             break_step=1e5,
             kwargs=kwargs,
         )
+       
     elif options.mode == "test":
         from finrl import test
 

@@ -41,6 +41,7 @@ class AlpacaProcessor:
     def download_data(
         self, ticker_list, start_date, end_date, time_interval
     ) -> pd.DataFrame:
+        print('alpaca download data the start ')
         """
         Downloads data using Alpaca's tradeapi.REST method.
 
@@ -63,6 +64,7 @@ class AlpacaProcessor:
         data_list = []
         # Use ThreadPoolExecutor to fetch data for multiple tickers concurrently
         with ThreadPoolExecutor(max_workers=10) as executor:
+            print('alpaca download data start ')
             futures = [
                 executor.submit(
                     self._fetch_data_for_ticker,
@@ -73,6 +75,7 @@ class AlpacaProcessor:
                 )
                 for ticker in ticker_list
             ]
+            print('alpaca download data end ')
         for future in futures:
 
             bars = future.result()

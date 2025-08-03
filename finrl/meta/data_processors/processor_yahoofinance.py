@@ -227,6 +227,7 @@ class YahooFinanceProcessor:
         time_interval: str,
         proxy: str | dict = None,
     ) -> pd.DataFrame:
+        print('yahoo download data ')
         time_interval = self.convert_interval(time_interval)
 
         self.start = start_date
@@ -243,12 +244,20 @@ class YahooFinanceProcessor:
             while (
                 current_tic_start_date <= end_date
             ):  # downloading daily to workaround yfinance only allowing  max 7 calendar (not trading) days of 1 min data per single download
+                #print("before download ")
+                
+                #df = yf.download("AXP", start="2025-01-08", end="2025-01-09", interval="1d")
+                #print(df.head())
+                print(tic)
+                print(current_tic_start_date)
+                print(current_tic_start_date + delta)
+                print(self.time_interval)
                 temp_df = yf.download(
                     tic,
                     start=current_tic_start_date,
                     end=current_tic_start_date + delta,
                     interval=self.time_interval,
-                    proxy=proxy,
+                    proxy=proxy
                 )
                 if temp_df.columns.nlevels != 1:
                     temp_df.columns = temp_df.columns.droplevel(1)

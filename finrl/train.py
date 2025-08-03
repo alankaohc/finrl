@@ -37,14 +37,13 @@ def train(
     env_config = {
         "price_array": price_array,
         "tech_array": tech_array,
-        "turbulence_array": turbulence_array,
+        "turbulence_array": turbulence_array, # ???
         "if_train": True,
     }
     env_instance = env(config=env_config)
 
     # read parameters
     cwd = kwargs.get("cwd", "./" + str(model_name))
-
     if drl_lib == "elegantrl":
         from finrl.agents.elegantrl.models import DRLAgent as DRLAgent_erl
 
